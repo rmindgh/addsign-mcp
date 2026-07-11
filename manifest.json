@@ -1,0 +1,56 @@
+{
+  "manifest_version": "0.3",
+  "name": "addsign",
+  "display_name": "AddSign",
+  "version": "0.0.0",
+  "description": "Send documents for e-signature, track status, remind signers, and download signed PDFs",
+  "long_description": "Connect Claude to your AddSign account. Claude can create documents from your templates and email them out for signature, watch signing status, nudge slow signers, and hand you the signed PDF with its audit-trail hash. It can never cancel or delete documents, touch your account or billing, or see your API keys — and you get an email for every document it sends. Create your API key at https://addsign.io/settings/api (free plan included).",
+  "author": {
+    "name": "Gold Bird INC",
+    "url": "https://github.com/rmindgh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rmindgh/addsign-mcp"
+  },
+  "homepage": "https://addsign.io",
+  "documentation": "https://addsign.io/settings/api",
+  "support": "https://addsign.io/contact",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "ADDSIGN_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "AddSign API key",
+      "description": "Create one at https://addsign.io/settings/api (Settings → API). Stored securely in your system keychain — never in a file.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "tools": [
+    { "name": "list_templates", "description": "List your document templates with their signer roles and fields" },
+    { "name": "send_for_signature", "description": "Create a document from a template and email it to signers" },
+    { "name": "check_status", "description": "See who viewed, signed, or declined, with the audit trail" },
+    { "name": "remind", "description": "Nudge signers who haven't signed yet (4h server-side throttle)" },
+    { "name": "download_signed", "description": "Get a short-lived download link for the signed PDF + its SHA-256 hash" },
+    { "name": "list_documents", "description": "List your sent documents, filterable by status" }
+  ],
+  "keywords": ["esignature", "documents", "signing", "pdf", "addsign"],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

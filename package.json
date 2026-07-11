@@ -1,0 +1,48 @@
+{
+  "name": "addsign-mcp",
+  "version": "0.1.4",
+  "mcpName": "io.github.rmindgh/addsign-mcp",
+  "description": "MCP server for AddSign — agents send documents for signature, track signing status, and download signed PDFs",
+  "license": "MIT",
+  "author": "Gold Bird INC (https://addsign.io)",
+  "homepage": "https://addsign.io/settings/api",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rmindgh/addsign-mcp.git"
+  },
+  "type": "module",
+  "bin": {
+    "addsign-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:mcpb": "node scripts/build-mcpb.mjs",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "esbuild": "^0.27.0",
+    "sharp": "^0.34.0",
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "mcp",
+    "esignature",
+    "addsign",
+    "agents",
+    "model-context-protocol",
+    "claude"
+  ]
+}

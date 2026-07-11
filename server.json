@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rmindgh/addsign-mcp",
+  "description": "Send documents for e-signature, track status, remind signers, and download signed PDFs via AddSign",
+  "repository": {
+    "url": "https://github.com/rmindgh/addsign-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://addsign.io/settings/api",
+  "version": "0.1.4",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "addsign-mcp",
+      "version": "0.1.4",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ADDSIGN_API_KEY",
+          "description": "AddSign API key — create one at https://addsign.io/settings/api",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
