@@ -30,6 +30,21 @@ manifest.version = pkg.version
 rmSync(staging, { recursive: true, force: true })
 mkdirSync(join(staging, 'server'), { recursive: true })
 
+// manifest.tools is STAMPED from src/tools.ts (TOOL_SUMMARIES) so the
+// directory display copy can never drift from the real tool list.
+await esbuild.build({
+  entryPoints: [join(root, 'src', 'tools.ts')],
+  bundle: true,
+  platform: 'node',
+  format: 'esm',
+  target: 'node18',
+  outfile: join(staging, 'contract.mjs'),
+})
+// Literal specifier (relative to this script) — staging is ../.mcpb-staging.
+const { TOOL_SUMMARIES } = await import('../.mcpb-staging/contract.mjs')
+manifest.tools = TOOL_SUMMARIES.map(({ name, description }) => ({ name, description }))
+rmSync(join(staging, 'contract.mjs'))
+
 writeFileSync(join(staging, 'manifest.json'), JSON.stringify(manifest, null, 2))
 // Nearest package.json must say ESM so node runs the bundle's import syntax.
 writeFileSync(
